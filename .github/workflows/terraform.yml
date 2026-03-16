@@ -1,0 +1,32 @@
+name: 'Terraform CI (Comprobación Automática)'
+
+# ¿Cuándo se ejecuta este robot? Cada vez que hagamos un push a la rama main
+on:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  terraform_robot:
+    name: 'Terraform'
+    runs-on: ubuntu-latest # El robot usará un servidor Ubuntu en la nube de GitHub
+
+    steps:
+    # Paso 1: El robot se descarga tu código del repositorio
+    - name: Clonar el repositorio
+      uses: actions/checkout@v4
+
+    # Paso 2: El robot instala Terraform en su sistema
+    - name: Instalar Terraform
+      uses: hashicorp/setup-terraform@v3
+
+    # Paso 3: Inicializa Terraform (descarga plugins)
+    - name: Terraform Init
+      run: terraform init
+
+    # Paso 4: Revisa que el código no tenga errores de sintaxis
+    - name: Terraform Validate
+      run: terraform validate
+
+    # Paso 5: Nos muestra qué va a crear (El Plan)
+    - name: Terraform Plan
+      run: terraform plan
